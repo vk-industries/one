@@ -1,0 +1,11 @@
+# Python tools used by the Node server (background removal, SVG tracing, merging, video downloads).
+# Versions are the ones from the original working virtualenv; the transitive packages (numpy, scipy,
+# scikit-image, numba, pymatting, ...) are resolved by pip from rembg's own requirements.
+rembg==2.0.86
+onnxruntime==1.31.1
+pillow==13.0.0
+vtracer==0.6.15
+pypdf==7.1.0
+python-docx>=1.1.2
+# Sites change often and yt-dlp ships fixes weekly: the Docker build always takes the newest release.
+yt-dlp>=2026.10.26

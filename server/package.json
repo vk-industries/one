@@ -1,0 +1,23 @@
+{
+  "name": "one-ai-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ONE.AI API - stateless processing server for the ONE.AI web tools (no database, no cloud storage).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "node --check server.js && node --check src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.5"
+  }
+}

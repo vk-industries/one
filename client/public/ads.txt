@@ -1,0 +1,5 @@
+# ads.txt – authorises Google AdSense to sell your ad inventory.
+# 1. Replace pub-0000000000000000 with YOUR AdSense publisher ID (AdSense → Account → Settings → Account information).
+# 2. Remove the leading "# " from the line below.
+# 3. Redeploy. The file must be reachable at https://your-domain.com/ads.txt
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

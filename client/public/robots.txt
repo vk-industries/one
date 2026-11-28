@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# The real Sitemap line (with your domain) is written at build time by scripts/postbuild.mjs.

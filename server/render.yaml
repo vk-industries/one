@@ -1,0 +1,42 @@
+# Render Blueprint – "New → Blueprint" in the Render dashboard and point it at this repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: one-ai-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: singapore          # closest to India. Others: oregon, frankfurt, ohio, virginia
+    plan: standard             # 2 GB RAM. 'starter' (512 MB) only fits if you set DISABLED_TOOLS (see README)
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # >>> CHANGE: your website's exact origin(s), comma separated, no trailing slash <<<
+      - key: CLIENT_ORIGIN
+        sync: false            # Render asks for the value on first deploy
+      # Allows Vercel preview deployments of the website (optional): ^https://your-project(-[a-z0-9-]+)?\.vercel\.app$
+      - key: CLIENT_ORIGIN_REGEX
+        value: ""
+      - key: TRUST_PROXY
+        value: "1"
+      - key: REMBG_MODEL
+        value: isnet-general-use     # birefnet-general-lite = sharper edges, needs more RAM
+      - key: REMBG_PRELOAD
+        value: "true"
+      - key: FFMPEG_CONCURRENCY
+        value: "2"
+      - key: MAX_UPLOAD_MB
+        value: "200"
+      - key: LINKQR_MODE
+        value: ephemeral
+      - key: LINKQR_MAX_HOURS
+        value: "24"
+      # Tools to switch off on small plans, e.g. "video-bg-remover,minicpm-studio"
+      - key: DISABLED_TOOLS
+        value: ""
+      # Optional external AI endpoint for the AI Assistant tool (OpenAI-compatible)
+      - key: MINICPM_URL
+        sync: false
+      - key: MINICPM_KEY
+        sync: false
