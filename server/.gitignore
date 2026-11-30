@@ -1,10 +1,13 @@
-node_modules
-.venv
-__pycache__
-*.pyc
+cat << 'EOF' >> .gitignore
+
+# Virtual environments & dependencies
+venv/
+.venv/
+server/venv/
+node_modules/
+
+# Environment variables & temp files
 .env
-.env.local
-*.log
-storage
-tmp
-.DS_Store
+server/.env
+client/.env
+EOF
